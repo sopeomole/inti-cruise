@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inti Holiday Cruise - Sail & Dare ONLINE</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#04101f;color:#fff;min-height:100vh;overflow-x:hidden;text-align:center;padding:16px;position:relative}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#0a3a5f 0%,transparent 60%),radial-gradient(500px 300px at 90% 20%,#083a4a 0%,transparent 60%);z-index:-2}
+.waves{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath fill='%2300d4ff' d='M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E");background-size:1440px 110px;animation:wave 8s linear infinite}
+@keyframes wave{to{background-position-x:1440px}}
+.logo{font-size:28px;font-weight:900;line-height:1.05;text-shadow:0 4px 20px rgba(0,212,255,.4)}
+.logo span{color:#00d4ff}.logo small{font-size:11px;letter-spacing:3px;color:#ffcc00}
+.badge{display:inline-block;background:#ffcc00;color:#111;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-top:8px}
+.card{background:rgba(14,35,56,.92);backdrop-filter:blur(10px);max-width:580px;margin:18px auto;padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+input,select{padding:14px;width:90%;max-width:340px;border-radius:14px;border:1px solid #2a4a6a;background:#0a1f33;color:#fff;margin:7px 0;font-size:16px;text-align:center;outline:none}
+input:focus{border-color:#00d4ff}
+.btn{padding:13px 22px;border-radius:50px;font-weight:800;margin:6px;cursor:pointer;border:none;font-size:15px;transition:.2s}
+.btn:active{transform:scale(.96)}
+.btn-blue{background:#00d4ff;color:#06121f}.btn-white{background:#fff;color:#111}.btn-yellow{background:#ffcc00;color:#111}.btn-green{background:#00e676;color:#06121f}.btn-ghost{background:transparent;color:#fff;border:1px solid #2a4a6a}
+#display{min-height:110px;font-size:22px;font-weight:700;line-height:1.4;padding:20px;background:linear-gradient(135deg,#16324f,#0f2a44);border-radius:16px;margin:14px 0;border:1px solid #234a6a}
+#display small{display:block;font-size:12px;color:#00d4ff;letter-spacing:2px;margin-bottom:6px}
+.player{display:inline-flex;align-items:center;gap:6px;background:#16324f;padding:7px 13px;border-radius:50px;margin:4px;font-size:14px;border:1px solid #234a6a}
+.player.me{background:#00d4ff;color:#06121f;font-weight:800}
+.player.turn{border:2px solid #ffcc00;box-shadow:0 0 0 3px rgba(255,204,0,.2)}
+.tab-btn{padding:10px 15px;border-radius:50px;background:#16324f;color:#fff;border:1px solid #2a4a6a;cursor:pointer;font-weight:700;margin:4px}
+.tab-btn.active{background:#00d4ff;color:#06121f}
+.small{color:#aab8c5;font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.pill{background:#0a1f33;border:1px solid #234a6a;padding:8px 12px;border-radius:50px;font-size:13px}
+.timer{font-size:32px;font-weight:900;color:#ffcc00}
+.reactions button{font-size:22px;background:#16324f;border:1px solid #2a4a6a;border-radius:50%;width:48px;height:48px;cursor:pointer}
+.history{text-align:left;font-size:13px;color:#cbd5e1;max-height:120px;overflow:auto;margin-top:12px}
+.history div{padding:8px 10px;border-left:3px solid #00d4ff;background:#0a1f33;border-radius:0 10px 10px 0;margin:6px 0}
+.spin{font-size:40px;display:inline-block;animation:spin 1s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.creator-footer{
+  margin:28px auto 10px;
+  max-width:550px;
+  padding:14px;
+  font-size:13px;
+  letter-spacing:.4px;
+  color:#9db8d1;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.creator-footer b{
+  color:#fff;
+  font-size:14px;
+  letter-spacing:.6px;
+}
+.creator-footer span{ color:#ffcc00; }
+</style>
+</head>
+<body>
+<div class="waves"></div>
+<div class="logo">INTI HOLIDAY CRUISE 🚢<br><span>SAIL & DARE ONLINE</span><br><small>PLAY TOGETHER • SAME ROOM • LIVE</small></div>
+<div class="badge">✨ NEW: TURNS • TIMER • SPIN • REACTIONS</div>
+
+<!-- JOIN -->
+<div class="card" id="joinScreen">
+  <h2>🛳️ Join The Cruise</h2>
+  <p class="small">1 person create room, others join with same code</p>
+  <input id="nameInput" placeholder="Your Name e.g. Tobi" maxlength="15">
+  <input id="roomInput" placeholder="Room Code e.g. CRUISE123">
+  <select id="avatarInput">
+    <option value="😎">😎 Cool Captain</option><option value="👑">👑 Queen</option><option value="🦸">🦸 Hero</option><option value="🌊">🌊 Sailor</option><option value="🔥">🔥 Fire</option><option value="💎">💎 Diamond</option>
+  </select>
+  <br>
+  <button class="btn btn-blue" onclick="joinRoom()">JOIN ROOM 🚢</button>
+  <button class="btn btn-yellow" onclick="createRoom()">CREATE NEW ROOM +</button>
+  <p class="small">Share your Room Code for WhatsApp / TikTok!</p>
+</div>
+
+<!-- GAME -->
+<div class="card" id="gameScreen" style="display:none">
+  <h3>Room: <span id="roomName" style="color:#ffcc00"></span> <button class="btn btn-ghost" style="padding:6px 12px;font-size:12px" onclick="copyLink()">📋 Copy Link</button></h3>
+  <div class="row" style="margin:10px 0">
+    <span class="pill">👑 Turn: <b id="turnName">—</b></span>
+    <span class="pill">🎲 Level: <select id="levelInput" onchange="changeLevel()" style="width:auto;padding:4px 8px;margin:0;background:#06121f"><option value="soft">Soft 😇</option><option value="hot">Hot 🌶️</option></select></span>
+    <span class="pill">⏱️ <span id="timer" class="timer" style="font-size:16px">30</span>s</span>
+  </div>
+  <p class="small">Players on board:</p>
+  <div id="players"></div>
+
+  <div style="margin-top:12px">
+    <button class="tab-btn active" onclick="setGame('truthdare',this)">Truth or Dare</button>
+    <button class="tab-btn" onclick="setGame('wyr',this)">Would You Rather</button>
+    <button class="tab-btn" onclick="setGame('likely',this)">Most Likely To</button>
+    <button class="tab-btn" onclick="setGame('never',this)">Never Have I Ever</button>
+    <button class="tab-btn" onclick="setGame('thisorthat',this)">This or That</button>
+  </div>
+
+  <div id="display"><small>WAITING FOR CAPTAIN</small>Waiting for Captain to start...</div>
+
+  <div id="actionBtns">
+    <button class="btn btn-blue" onclick="sendTruth()">TRUTH 💬</button>
+    <button class="btn btn-white" onclick="sendDare()">DARE 😈</button>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <button class="btn btn-yellow" onclick="spinWheel()">🎡 SPIN NEXT PLAYER</button>
+    <button class="btn btn-ghost" onclick="nextTurn()">Next Turn ➡️</button>
+  </div>
+
+  <div class="reactions row" style="margin-top:12px">
+    <button onclick="react('❤️')">❤️</button><button onclick="react('😂')">😂</button><button onclick="react('🔥')">🔥</button><button onclick="react('😱')">😱</button><button onclick="react('👏')">👏</button>
+  </div>
+  <p class="small" id="reactionLine">No reactions yet — be the first!</p>
+  <div class="history" id="history"></div>
+  <button class="btn btn-ghost" onclick="leaveRoom()">🚪 Leave Room</button>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDNJ9dpkV5wj2zkjyVPW7Z1IitEQVJHyfY",
+  authDomain: "inti-cruise.firebaseapp.com",
+  databaseURL: "https://inti-cruise-default-rtdb.firebaseio.com",
+  projectId: "inti-cruise",
+  storageBucket: "inti-cruise.firebasestorage.app",
+  messagingSenderId: "529407717707",
+  appId: "1:529407717707:web:a7fdfa0342eb0eb489f8ce",
+  measurementId: "G-PBWMSMTMXL"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+let myName="", myRoom="", myAvatar="😎", currentGame="truthdare", level="soft", usedIdx={}, timerInt=null, timeLeft=30, playerList=[];
+
+const data = {
+  truths:{soft:["What is your biggest crush secret?","Most embarrassing thing you did in school?","Who in this group do you trust most?","What is one lie you told your parents?","If stuck on cruise with one person here, who?","What is your hidden talent nobody knows?","What is your most-used emoji and why?","Who is your celebrity crush?"],
+  hot:["Have you ever stalked your ex's new partner?","What is the wildest DM you have ever sent?","Who here would you secretly date?","What is your biggest red flag in a relationship?","Have you ever liked someone in this group?"]},
+  dares:{soft:["Do your best dance for 30 seconds!","Imitate one person in this group!","Speak like a cruise captain for 2 rounds!","Sing your favourite song chorus!","Do 10 funny faces in a row!","Text 'I miss you' to the last person you chatted"],
+  hot:["Send your last photo to the group chat!","Let the group choose your next profile pic for 1 hour!","Call your crush and say hi!","Do a dramatic love confession to a pillow!","Post 'I am single and searching' on your status for 5 mins!"]},
+  wyr:["Would you rather be famous for 1 day OR rich for 1 week?","Would you rather live on cruise forever OR island forever?","Would you rather have super speed OR fly?","Would you rather never use TikTok OR never eat shawarma?","Would you rather be loved by all OR feared by all?","Would you rather know the future OR change the past?"],
+  likely:["Most likely to become a celebrity...","Most likely to fall asleep in class...","Most likely to eat all snacks on the cruise...","Most likely to become millionaire first...","Most likely to get married first...","Most likely to become a TikTok star..."],
+  never:["Never have I ever stayed up all night chatting.","Never have I ever pretended to be sick to skip school.","Never have I ever stalked my crush's profile.","Never have I ever copied homework.","Never have I ever lied about my age.","Never have I ever cried over a movie."],
+  thisorthat:["Beach 🏖️ OR Mountains ⛰️?","Jollof 🍚 OR Fried Rice 🍛?","Money 💰 OR Fame 🌟?","Cruise 🚢 OR Airplane ✈️?","Movies 🎬 OR Music 🎵?","Lagos 🌃 OR Abuja 🏛️?","iPhone 📱 OR Samsung 📱?"]
+};
+function pickUnique(key, arr){
+  if(!usedIdx[key]) usedIdx[key]=[];
+  let available = arr.map((_,i)=>i).filter(i=>!usedIdx[key].includes(i));
+  if(available.length===0){ usedIdx[key]=[]; available=arr.map((_,i)=>i); }
+  let idx = available[Math.floor(Math.random()*available.length)];
+  usedIdx[key].push(idx); return arr[idx];
+}
+function createRoom(){
+  const code="CRUISE"+Math.floor(Math.random()*900+100);
+  document.getElementById('roomInput').value=code;
+  alert("Your Room Code na: "+code+" - Share am!");
+}
+function joinRoom(){
+  myName=document.getElementById('nameInput').value.trim();
+  myRoom=document.getElementById('roomInput').value.trim().toUpperCase();
+  myAvatar=document.getElementById('avatarInput').value;
+  if(!myName||!myRoom){ alert("Put your name and room code first!"); return; }
+  document.getElementById('joinScreen').style.display='none';
+  document.getElementById('gameScreen').style.display='block';
+  document.getElementById('roomName').innerText=myRoom;
+  db.ref('rooms/'+myRoom+'/players/'+myName).set({avatar:myAvatar, joined:Date.now()});
+  db.ref('rooms/'+myRoom+'/players').on('value', snap=>{
+    const players=snap.val()||{}; playerList=Object.keys(players);
+    document.getElementById('players').innerHTML=playerList.map(p=>`<span class="player ${p===myName?'me':''}">${players[p].avatar||'👤'} ${p} ${p===myName?'(You)':''}</span>`).join('');
+  });
+  db.ref('rooms/'+myRoom+'/current').on('value', snap=>{
+    const v=snap.val(); if(v){ document.getElementById('display').innerHTML=`<small>${v.label||'QUESTION'}</small>${v.text}`; addHistory(v.text); startTimer(); }
+  });
+  db.ref('rooms/'+myRoom+'/game').on('value', snap=>{ const g=snap.val(); if(g) setGameLocal(g); });
+  db.ref('rooms/'+myRoom+'/turn').on('value', snap=>{ const t=snap.val(); if(t) document.getElementById('turnName').innerText=t; });
+  db.ref('rooms/'+myRoom+'/reaction').on('value', snap=>{ const r=snap.val(); if(r) document.getElementById('reactionLine').innerText=`${r.by} reacted ${r.emoji}`; });
+  db.ref('rooms/'+myRoom+'/level').on('value', snap=>{ const l=snap.val(); if(l){ level=l; document.getElementById('levelInput').value=l; } });
+}
+function sendToAll(text,label){
+  db.ref('rooms/'+myRoom+'/current').set({text:myName+": "+text,label:label||currentGame.toUpperCase()});
+}
+function sendTruth(){ sendToAll("TRUTH: "+pickUnique('truth'+level, data.truths[level]), "💬 TRUTH"); }
+function sendDare(){ sendToAll("DARE: "+pickUnique('dare'+level, data.dares[level]), "😈 DARE"); }
+function setGame(game,btn){ db.ref('rooms/'+myRoom+'/game').set(game); setGameLocal(game,btn); }
+function setGameLocal(game,btn){
+  currentGame=game;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else { const map={truthdare:0,wyr:1,likely:2,never:3,thisorthat:4}; document.querySelectorAll('.tab-btn')[map[game]]?.classList.add('active'); }
+  const b=document.getElementById('actionBtns');
+  if(game==='truthdare') b.innerHTML='<button class="btn btn-blue" onclick="sendTruth()">TRUTH 💬</button><button class="btn btn-white" onclick="sendDare()">DARE 😈</button>';
+  if(game==='wyr') b.innerHTML='<button class="btn btn-yellow" onclick="sendToAll(\'WYR: \'+pickUnique(\'wyr\',data.wyr),\'🤔 WOULD YOU RATHER\')">NEXT QUESTION ➡️</button>';
+  if(game==='likely') b.innerHTML='<button class="btn btn-blue" onclick="sendToAll(pickUnique(\'likely\',data.likely),\'👉 MOST LIKELY TO\')">WHO IS IT? 👉</button>';
+  if(game==='never') b.innerHTML='<button class="btn btn-white" onclick="sendToAll(pickUnique(\'never\',data.never),\'🎤 NEVER HAVE I EVER\')">NEXT STATEMENT 🎤</button>';
+  if(game==='thisorthat') b.innerHTML='<button class="btn btn-yellow" onclick="sendToAll(\'THIS OR THAT: \'+pickUnique(\'tot\',data.thisorthat),\'⚡ THIS OR THAT\')">PICK ONE ⚡</button>';
+}
+function changeLevel(){ level=document.getElementById('levelInput').value; db.ref('rooms/'+myRoom+'/level').set(level); }
+function nextTurn(){ if(!playerList.length) return; const cur=playerList.indexOf(document.getElementById('turnName').innerText); const nxt=playerList[(cur+1)%playerList.length]; db.ref('rooms/'+myRoom+'/turn').set(nxt); }
+function spinWheel(){
+  if(!playerList.length) return;
+  const el=document.getElementById('display');
+  el.innerHTML='<span class="spin">🎡</span><br>Spinning...';
+  setTimeout(()=>{ const winner=playerList[Math.floor(Math.random()*playerList.length)]; db.ref('rooms/'+myRoom+'/turn').set(winner); sendToAll(`🎡 SPIN RESULT: It's ${winner}'s turn! Go!`,"🎡 SPIN"); },900);
+}
+function react(e){ db.ref('rooms/'+myRoom+'/reaction').set({by:myName,emoji:e}); }
+function startTimer(){ clearInterval(timerInt); timeLeft=30; document.getElementById('timer').innerText=timeLeft; timerInt=setInterval(()=>{ timeLeft--; document.getElementById('timer').innerText=timeLeft; if(timeLeft<=0) clearInterval(timerInt); },1000); }
+function addHistory(t){ const h=document.getElementById('history'); const d=document.createElement('div'); d.innerText=t; h.prepend(d); }
+function copyLink(){ const link=location.href.split('?')[0]+"?room="+myRoom; navigator.clipboard.writeText(link); alert("Link copied! Send am: "+link); }
+function leaveRoom(){ if(myRoom&&myName) db.ref('rooms/'+myRoom+'/players/'+myName).remove(); location.reload(); }
+const params=new URLSearchParams(location.search);
+if(params.get('room')) document.getElementById('roomInput').value=params.get('room');
+</script>
+
+<footer class="creator-footer">
+  Created by <b>Omole Mosopefoluwa</b> <span>✦</span> Inti Holiday Cruise 🚢
+</footer>
+</body>
+</html>
