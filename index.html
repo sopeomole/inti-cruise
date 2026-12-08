@@ -106,10 +106,26 @@ input:focus{border-color:#00d4ff}
     <button class="btn btn-ghost" onclick="nextTurn()">Next Turn ➡️</button>
   </div>
 
-  <div class="reactions row" style="margin-top:12px">
-    <button onclick="react('❤️')">❤️</button><button onclick="react('😂')">😂</button><button onclick="react('🔥')">🔥</button><button onclick="react('😱')">😱</button><button onclick="react('👏')">👏</button>
-  </div>
-  <p class="small" id="reactionLine">No reactions yet — be the first!</p>
+ <!-- TRUTH ANSWER BOX -->
+<div style="margin-top:15px;">
+  <input id="truthAnswer" type="text" placeholder="Type your truth answer here..." style="padding:12px; width:70%; border-radius:10px; border:1px solid #ccc;">
+  <button onclick="sendTruth()" style="padding:12px 18px; border-radius:10px; background:#ff5a5f; color:white; border:none;">Send</button>
+  <p id="showAnswer" style="margin-top:15px; font-weight:bold;"></p>
+</div>
+
+<script>
+function sendTruth() {
+  let answer = document.getElementById("truthAnswer").value.trim();
+
+  if (answer === "") {
+    document.getElementById("showAnswer").innerHTML = "Please type your answer first!";
+    return;
+  }
+
+  document.getElementById("showAnswer").innerHTML = "Your answer: " + answer;
+  document.getElementById("truthAnswer").value = "";
+}
+</script>
   <div class="history" id="history"></div>
   <button class="btn btn-ghost" onclick="leaveRoom()">🚪 Leave Room</button>
 </div>
@@ -208,7 +224,7 @@ if(params.get('room')) document.getElementById('roomInput').value=params.get('ro
 </script>
 
 <footer class="creator-footer">
-  Created by <b>Omole Mosopefoluwa</b> <span>✦</span> Inti Holiday Cruise 🚢
+  Created by <b>Eliraz</b> <span>✦</span> Inti Holiday Cruise 🚢
 </footer>
 </body>
 </html>
