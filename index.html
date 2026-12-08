@@ -3,117 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inti Holiday Cruise - Truth or Dare</title>
+<title>Inti Holiday Cruise - 5 Games by Eliraz</title>
 <style>
-  body { margin:0; font-family: Arial, sans-serif; background:#f2f2f2; text-align:center; }
-  .top { background:#1e2a4a; color:white; padding:12px; font-weight:bold; font-size:18px; }
-  .top span { color:#ffcc00; }
-  .card { background:white; max-width:420px; margin:20px auto; padding:20px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
-  h1 { margin:5px 0; font-size:28px; }
-  h1 span { color:#ff5a5f; }
-  p { color:#555; }
-  input { width:90%; padding:13px; margin:8px 0; border-radius:10px; border:1px solid #ccc; font-size:16px; }
-  .btn { width:95%; padding:14px; margin:8px 0; border:none; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; color:white; }
-  .join { background:#ff5a5f; }
-  .create { background:#1e2a4a; }
-  .truthBtn { background:#ff5a5f; width:45%; }
-  .dareBtn { background:#1e2a4a; width:45%; }
-  .sendBtn { background:#ff5a5f; color:white; border:none; padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:bold; }
-  .nextBtn { background:#333; color:white; border:none; padding:10px 15px; border-radius:10px; cursor:pointer; margin-top:10px; }
-  #gameScreen { display:none; }
-  #showAnswer { margin-top:15px; font-weight:bold; color:#1e2a4a; }
-  .footer { margin:20px 0; color:#888; font-size:13px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#04101f;color:#fff;min-height:100vh;text-align:center;padding:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#0a3a5f 0%,transparent 60%),radial-gradient(500px 300px at 90% 20%,#083a4a 0%,transparent 60%);z-index:-2}
+.waves{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z' fill='%2300e5ff'/%3E%3C/svg%3E");background-size:1200px 110px;animation:wave 6s linear infinite}
+@keyframes wave{from{background-position-x:0}to{background-position-x:1200px}}
+.top{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:14px;border-radius:20px;max-width:520px;margin:0 auto;font-weight:900;font-size:22px;letter-spacing:1px;border:1px solid rgba(255,255,255,.2)}
+.top span{color:#ffcc00}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);max-width:520px;margin:18px auto;padding:22px;border-radius:24px;border:1px solid rgba(255,255,255,.25);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+h1{font-size:32px;line-height:1.1} h1 span{color:#ff5a5f}
+.sub{color:#cfe8ff;margin:8px 0 14px}
+input{width:92%;padding:14px;margin:8px 0;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font-size:16px;outline:none}
+input::placeholder{color:#aac}
+.btn{width:95%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;color:#fff;transition:.2s}
+.btn:active{transform:scale(.96)}
+.join{background:linear-gradient(90deg,#ff5a5f,#ff8a5c)}
+.create{background:linear-gradient(90deg,#00c6ff,#0072ff)}
+.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gameCard{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px;cursor:pointer;transition:.2s}
+.gameCard:hover{transform:translateY(-3px) scale(1.02);background:rgba(255,255,255,.22)}
+.gameCard b{font-size:16px} .gameCard p{font-size:12px;color:#cfe8ff;margin-top:4px}
+.qBox{background:#fff;color:#111;border-radius:18px;padding:18px;margin:14px 0;font-size:19px;font-weight:800;min-height:80px;display:flex;align-items:center;justify-content:center}
+.optBtn{width:48%;padding:14px;margin:5px 1%;border:none;border-radius:14px;font-weight:900;cursor:pointer;font-size:15px}
+.optA{background:#ff5a5f;color:#fff} .optB{background:#00c6ff;color:#fff}
+.sendBtn{background:linear-gradient(90deg,#ff5a5f,#ff8a5c);color:#fff;border:none;padding:13px 20px;border-radius:12px;font-weight:900;cursor:pointer}
+.nextBtn{background:#fff;color:#111;border:none;padding:11px 16px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px}
+.backBtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 14px;border-radius:12px;cursor:pointer;margin-top:8px}
+#gameScreen,#gamePlay{display:none}
+.feed{text-align:left;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-top:14px;max-height:180px;overflow:auto}
+.feed p{background:rgba(255,255,255,.12);padding:9px 10px;border-radius:10px;margin:6px 0;font-size:14px}
+.feed b{color:#ffcc00}
+.pill{display:inline-block;background:#ffcc00;color:#111;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900;margin:4px}
+.footer{margin:18px 0;color:#8aa8c0;font-size:13px}
 </style>
 </head>
 <body>
-
+<div class="waves"></div>
 <div class="top">🚢 INTI <span>HOLIDAY</span> CRUISE</div>
 
-<!-- LOGIN PAGE -->
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="card">
-    <div style="font-size:50px;">🚢</div>
-    <h1>Inti Holiday Cruise<br><span>Truth or Dare</span></h1>
-    <p>Join your friends for a fun cruise game!</p>
-    <input id="playerName" type="text" placeholder="Player Name">
-    <input id="roomCode" type="text" placeholder="Room Code (for Join)">
-    <button class="btn join" onclick="joinGame()">JOIN ROOM</button>
-    <button class="btn create" onclick="joinGame()">CREATE NEW ROOM</button>
-    <p style="font-size:13px; color:#888;">Inti 2025 - Truth or Dare</p>
+    <div style="font-size:56px;">🚢✨</div>
+    <h1>Inti Holiday Cruise<br><span>5 Games In 1</span></h1>
+    <p class="sub">Play with your friends — everybody go see everybody answer!</p>
+    <input id="playerName" placeholder="Your Name e.g. Eliraz">
+    <input id="roomCode" placeholder="Room Code (for Join)">
+    <button class="btn join" onclick="joinGame()">JOIN ROOM 🚀</button>
+    <button class="btn create" onclick="joinGame()">CREATE NEW ROOM 🎉</button>
+    <p style="font-size:12px;color:#aac;margin-top:8px;">Room Code go show for game screen — share am with friends!</p>
   </div>
 </div>
 
-<!-- GAME PAGE -->
+<!-- GAME MENU -->
 <div id="gameScreen">
   <div class="card">
     <h2 id="welcomeText">Welcome!</h2>
-    <p>Choose Truth or Dare</p>
-    <button class="btn truthBtn" onclick="pickTruth()">TRUTH</button>
-    <button class="btn dareBtn" onclick="pickDare()">DARE</button>
-
-    <!-- ONE ANSWER BOX FOR ALL QUESTIONS -->
-    <div id="truthBox" style="display:none; margin-top:20px; border-top:1px solid #ddd; padding-top:15px;">
-      <p id="currentQuestion" style="font-weight:bold; font-size:18px; color:#222;">Pick Truth or Dare to start</p>
-      <input id="truthAnswer" type="text" placeholder="Type your answer here..." style="width:70%;">
-      <button class="sendBtn" onclick="sendTruth()">Send</button>
-      <div id="showAnswer"></div>
-      <button class="nextBtn" onclick="nextQuestion()">Next Question ➡️</button>
+    <p><span class="pill" id="roomPill">ROOM: INTI-1234</span> <span class="pill">👥 PLAYERS: YOU + FRIENDS</span></p>
+    <p class="sub">Pick a game — 5 games, one cruise!</p>
+    <div class="gameGrid">
+      <div class="gameCard" onclick="openGame('truth')"><div style="font-size:30px;">🔥</div><b>Truth or Dare</b><p>Spicy questions & dares</p></div>
+      <div class="gameCard" onclick="openGame('never')"><div style="font-size:30px;">🙈</div><b>Never Have I Ever</b><p>Admit am if you don do am</p></div>
+      <div class="gameCard" onclick="openGame('likely')"><div style="font-size:30px;">👑</div><b>Most Likely To</b><p>Who go do am?</p></div>
+      <div class="gameCard" onclick="openGame('would')"><div style="font-size:30px;">🤔</div><b>Would You Rather</b><p>Pick one, no escape</p></div>
+      <div class="gameCard" onclick="openGame('lie')"><div style="font-size:30px;">🎭</div><b>2 Truths & A Lie</b><p>Can friends catch you?</p></div>
     </div>
+    <button class="backBtn" onclick="leaveRoom()">Leave Room</button>
   </div>
 </div>
 
-<div class="footer">Created by Eliraz</div>
+<!-- GAME PLAY - ONE BOX FOR ALL GAMES -->
+<div id="gamePlay">
+  <div class="card">
+    <p><span class="pill" id="gameTitle">TRUTH OR DARE</span></p>
+    <div class="qBox" id="currentQuestion">Question go show here</div>
+    <div id="choiceArea"></div>
+    <div id="inputArea" style="margin-top:10px;">
+      <input id="answerInput" placeholder="Type your answer here... everybody go see am!">
+      <br><button class="sendBtn" onclick="sendAnswer()">Send 💬</button>
+    </div>
+    <div class="feed" id="feed"><p>💬 <b>Answers go show here for everybody to see</b></p></div>
+    <button class="nextBtn" onclick="nextQuestion()">Next Question ➡️</button><br>
+    <button class="backBtn" onclick="backToMenu()">⬅ Back to Games</button>
+  </div>
+</div>
+
+<div class="footer">Created by Eliraz | Inti 2025 - Truth or Dare</div>
 
 <script>
-let questions = [
-  "What is the biggest lie you have told your parents?",
-  "Who is your crush?",
-  "What is the most embarrassing thing you have done?",
-  "Have you ever cheated in a test?",
-  "What is your biggest secret?",
-  "What is the worst thing you have ever done in school?"
-];
-let dares = [
-  "Dance for 30 seconds!",
-  "Sing a song in front of everyone!",
-  "Do 10 push-ups!",
-  "Imitate your best friend!",
-  "Say 'I love you' to the person next to you!"
-];
-let currentList = questions;
+let myName = "Player";
+let currentGame = "truth";
 let qIndex = 0;
 
-function joinGame() {
-  let name = document.getElementById("playerName").value.trim();
-  if (name === "") { alert("Please type your Player Name first!"); return; }
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("gameScreen").style.display = "block";
-  document.getElementById("welcomeText").innerHTML = "Welcome, " + name + "! 🚢";
+const GAMES = {
+  truth: { title:"🔥 TRUTH OR DARE", type:"text", list:[
+    "What is the biggest lie you have told your parents?",
+    "Who is your crush?",
+    "What is the most embarrassing thing you have done?",
+    "Have you ever cheated in a test?",
+    "What is your biggest secret?",
+    "Dare: Dance for 30 seconds!",
+    "Dare: Sing a song loud!",
+    "Dare: Imitate your best friend!"
+  ]},
+  never: { title:"🙈 NEVER HAVE I EVER", type:"text", list:[
+    "Never have I ever lied to my parents...",
+    "Never have I ever cheated in an exam...",
+    "Never have I ever had a crush on a teacher...",
+    "Never have I ever sneaked out at night...",
+    "Never have I ever cried because of a movie...",
+    "Never have I ever pretended to be sick to skip school..."
+  ]},
+  likely: { title:"👑 MOST LIKELY TO", type:"text", list:[
+    "Most likely to become famous?",
+    "Most likely to fall asleep in class?",
+    "Most likely to marry a celebrity?",
+    "Most likely to eat the most at a party?",
+    "Most likely to forget their own birthday?",
+    "Most likely to be the class clown?"
+  ]},
+  would: { title:"🤔 WOULD YOU RATHER", type:"choice", list:[
+    ["Be rich but alone","Be poor but with friends"],
+    ["Never use phone again","Never eat pizza again"],
+    ["Fly anywhere for free","Be invisible for one day"],
+    ["Have super strength","Have super speed"],
+    ["Live on a cruise forever","Live on the moon for 1 year"]
+  ]},
+  lie: { title:"🎭 2 TRUTHS & A LIE", type:"text", list:[
+    "Type 2 truths and 1 lie about yourself — make friends guess the lie!",
+    "Type 2 truths and 1 lie about your school life!",
+    "Type 2 truths and 1 lie about your crush / love life!"
+  ]}
+};
+
+function joinGame(){
+  let n=document.getElementById("playerName").value.trim();
+  if(!n){alert("Type your name first!");return;}
+  myName=n;
+  let code=document.getElementById("roomCode").value.trim() || "INTI-"+Math.floor(1000+Math.random()*9000);
+  document.getElementById("roomPill").innerText="ROOM: "+code.toUpperCase();
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
+  document.getElementById("welcomeText").innerHTML="Welcome, "+myName+"! 🚢";
 }
-function pickTruth() {
-  currentList = questions; qIndex = 0; showTruthBox();
-  document.getElementById("currentQuestion").innerHTML = currentList[qIndex];
-  document.getElementById("showAnswer").innerHTML = "";
+function leaveRoom(){
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("loginScreen").style.display="block";
 }
-function pickDare() {
-  currentList = dares; qIndex = 0; showTruthBox();
-  document.getElementById("currentQuestion").innerHTML = currentList[qIndex];
-  document.getElementById("showAnswer").innerHTML = "";
+function openGame(g){
+  currentGame=g; qIndex=0;
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("gamePlay").style.display="block";
+  document.getElementById("gameTitle").innerText=GAMES[g].title;
+  document.getElementById("feed").innerHTML="<p>💬 <b>Answers go show here for everybody to see</b></p>";
+  showQuestion();
 }
-function showTruthBox() { document.getElementById("truthBox").style.display = "block"; }
-function sendTruth() {
-  let answer = document.getElementById("truthAnswer").value.trim();
-  if (answer === "") return;
-  document.getElementById("showAnswer").innerHTML = "Your answer: " + answer;
-  document.getElementById("truthAnswer").value = "";
+function backToMenu(){
+  document.getElementById("gamePlay").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
 }
-function nextQuestion() {
-  document.getElementById("showAnswer").innerHTML = "";
-  document.getElementById("truthAnswer").value = "";
-  qIndex = (qIndex + 1) % currentList.length;
-  document.getElementById("currentQuestion").innerHTML = currentList[qIndex];
+function showQuestion(){
+  let game=GAMES[currentGame];
+  let q=game.list[qIndex % game.list.length];
+  if(game.type==="choice"){
+    document.getElementById("currentQuestion").innerHTML="Would you rather...?";
+    document.getElementById("choiceArea").innerHTML='<button class="optBtn optA" onclick="pickChoice(\''+q[0].replace(/'/g,"")+'\')">A: '+q[0]+'</button><button class="optBtn optB" onclick="pickChoice(\''+q[1].replace(/'/g,"")+'\')">B: '+q[1]+'</button>';
+    document.getElementById("inputArea").style.display="none";
+  } else {
+    document.getElementById("currentQuestion").innerHTML=q;
+    document.getElementById("choiceArea").innerHTML="";
+    document.getElementById("inputArea").style.display="block";
+    document.getElementById("answerInput").placeholder = currentGame==="never" ? "Type I HAVE / I HAVE NEVER + why..." : currentGame==="likely" ? "Type the name of who is most likely..." : "Type your answer here... everybody go see am!";
+  }
+}
+function sendAnswer(){
+  let v=document.getElementById("answerInput").value.trim();
+  if(!v) return;
+  document.getElementById("feed").innerHTML += "<p><b>"+myName+":</b> "+v+"</p>";
+  document.getElementById("answerInput").value="";
+  document.getElementById("feed").scrollTop=9999;
+}
+function pickChoice(choice){
+  document.getElementById("feed").innerHTML += "<p><b>"+myName+" picked:</b> "+choice+"</p>";
+}
+function nextQuestion(){
+  qIndex++;
+  showQuestion();
 }
 </script>
-
 </body>
-</html>vvvvvvv
+</html>
