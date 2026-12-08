@@ -235,5 +235,47 @@ if(params.get('room')) document.getElementById('roomInput').value=params.get('ro
 <footer class="creator-footer">
   Created by <b>Eliraz</b> <span>✦</span> Inti Holiday Cruise 🚢
 </footer>
+  <!-- ONE ANSWER BOX FOR ALL QUESTIONS -->
+<div style="margin-top:20px; border-top:1px solid #ddd; padding-top:15px;">
+  <p id="currentQuestion" style="font-weight:bold; font-size:18px;">What is the biggest lie you have told your parents?</p>
+
+  <input id="truthAnswer" type="text" placeholder="Type your answer here..." style="padding:12px; width:70%; border-radius:10px; border:1px solid #ccc;">
+  <button onclick="sendTruth()" style="padding:12px 18px; border-radius:10px; background:#ff5a5f; color:white; border:none;">Send</button>
+
+  <!-- ANSWER GO SHOW FOR BOTTOM -->
+  <div id="showAnswer" style="margin-top:15px; font-weight:bold;"></div>
+
+  <!-- NEXT QUESTION / NEXT PLAYER -->
+  <button onclick="nextQuestion()" style="margin-top:10px; padding:10px 15px; border-radius:10px; background:#333; color:white; border:none;">Next Question ➡️</button>
+</div>
+
+<script>
+let questions = [
+  "What is the biggest lie you have told your parents?",
+  "Who is your crush?",
+  "What is the most embarrassing thing you have done?",
+  "Have you ever cheated in a test?",
+  "What is your biggest secret?"
+];
+let qIndex = 0;
+
+function sendTruth() {
+  let answer = document.getElementById("truthAnswer").value.trim();
+  if (answer === "") return;
+
+  document.getElementById("showAnswer").innerHTML = "Your answer: " + answer;
+  document.getElementById("truthAnswer").value = "";
+}
+
+function nextQuestion() {
+  // Clear old answer so next person no go see am
+  document.getElementById("showAnswer").innerHTML = "";
+  document.getElementById("truthAnswer").value = "";
+
+  // Go to next question
+  qIndex = (qIndex + 1) % questions.length;
+  document.getElementById("currentQuestion").innerHTML = questions[qIndex];
+}
+</script>
 </body>
 </html>
