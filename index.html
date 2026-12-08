@@ -105,27 +105,34 @@ input:focus{border-color:#00d4ff}
     <button class="btn btn-yellow" onclick="spinWheel()">🎡 SPIN NEXT PLAYER</button>
     <button class="btn btn-ghost" onclick="nextTurn()">Next Turn ➡️</button>
   </div>
-
 <!-- TRUTH ANSWER BOX -->
 <div style="margin-top:15px;">
   <input id="truthAnswer" type="text" placeholder="Type your truth answer here..." style="padding:12px; width:70%; border-radius:10px; border:1px solid #ccc;">
   <button onclick="sendTruth()" style="padding:12px 18px; border-radius:10px; background:#ff5a5f; color:white; border:none;">Send</button>
 
-  <!-- THIS PART NA WHERE ANSWER GO SHOW - FOR BOTTOM -->
-  <div id="showAnswer" style="margin-top:15px;"></div>
+  <!-- ANSWER GO SHOW HERE FOR BOTTOM -->
+  <div id="showAnswer" style="margin-top:15px; font-weight:bold;"></div>
+
+  <!-- NEXT PERSON BUTTON -->
+  <button onclick="nextPlayer()" style="margin-top:10px; padding:10px 15px; border-radius:10px; background:#333; color:white; border:none; display:none;" id="nextBtn">Next Player ➡️</button>
 </div>
 
 <script>
 function sendTruth() {
   let answer = document.getElementById("truthAnswer").value.trim();
+  if (answer === "") return;
 
-  if (answer === "") {
-    return;
-  }
-
-  // Add the new answer for bottom, no delete old ones
-  document.getElementById("showAnswer").innerHTML += "<p>Your answer: " + answer + "</p>";
+  document.getElementById("showAnswer").innerHTML = "Your answer: " + answer;
   document.getElementById("truthAnswer").value = "";
+  // Show Next button
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextPlayer() {
+  // Clear everything so next person no go see am
+  document.getElementById("showAnswer").innerHTML = "";
+  document.getElementById("truthAnswer").value = "";
+  document.getElementById("nextBtn").style.display = "none";
 }
 </script>
   <div class="history" id="history"></div>
