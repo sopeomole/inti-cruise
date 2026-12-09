@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inti Holiday Cruise - 5 Games by Eliraz</title>
-<!-- FIREBASE LIBRARY - DON'T TOUCH -->
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#04101f;color:#fff;min-height:100vh;text-align:center;padding:16px;overflow-x:hidden}
@@ -101,49 +98,6 @@ input::placeholder{color:#aac}
 <div class="footer">Created by Eliraz</div>
 
 <script>
-// =========================================================
-// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-// ⭐  PASTE YOUR FIREBASE CONFIG HERE ONLY  ⭐
-// ⭐  DELETE THE 7 LINES BELOW AND PASTE YOUR OWN  ⭐
-// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-// =========================================================
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDNJ9dpkV5wj2zkjyVPW7Z1IitEQVJHyfY",
-  authDomain: "inti-cruise.firebaseapp.com",
-  databaseURL: "https://inti-cruise-default-rtdb.firebaseio.com",
-  projectId: "inti-cruise",
-  storageBucket: "inti-cruise.firebasestorage.app",
-  messagingSenderId: "529407717707",
-  appId: "1:529407717707:web:a7fdfa0342eb0eb489f8ce",
-  measurementId: "G-PBWMSMTMXL"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-// =========================================================
-// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-// ⭐  STOP - DO NOT PASTE ANYWHERE ELSE  ⭐
-// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-// =========================================================
-
-// This part go try connect, but game go still work if you never paste yet
-let db = null;
-try {
-  if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_YOUR")) {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
-  }
-} catch(e) { console.log("Firebase not ready yet", e); }
-
 let myName = "Player";
 let currentGame = "truth";
 let qIndex = 0;
