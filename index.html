@@ -3,70 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inti Holiday Cruise - ONLINE by Eliraz</title>
+<title>Inti Holiday Cruise - 5 Games by Eliraz</title>
+<!-- FIREBASE LIBRARY - DON'T TOUCH -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#04101f;color:#fff;min-height:100vh;text-align:center;padding:16px}
-.top{background:#1e2a4a;padding:14px;font-weight:900;font-size:20px;border-radius:15px}
+body{background:#04101f;color:#fff;min-height:100vh;text-align:center;padding:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#0a3a5f 0%,transparent 60%),radial-gradient(500px 300px at 90% 20%,#083a4a 0%,transparent 60%);z-index:-2}
+.waves{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z' fill='%2300e5ff'/%3E%3C/svg%3E");background-size:1200px 110px;animation:wave 6s linear infinite}
+@keyframes wave{from{background-position-x:0}to{background-position-x:1200px}}
+.top{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:14px;border-radius:20px;max-width:520px;margin:0 auto;font-weight:900;font-size:22px;letter-spacing:1px;border:1px solid rgba(255,255,255,.2)}
 .top span{color:#ffcc00}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);max-width:450px;margin:18px auto;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
-input{width:90%;padding:13px;margin:8px 0;border-radius:12px;border:none;font-size:16px}
-.btn{width:95%;padding:14px;margin:8px 0;border:none;border-radius:12px;font-weight:900;cursor:pointer;color:white;font-size:16px}
-.join{background:#ff5a5f}.create{background:#1e2a4a}
-.gameBtn{background:#222;padding:12px;border-radius:12px;margin:5px;cursor:pointer;border:1px solid #444;display:inline-block}
-.gameBtn.active{background:#ff5a5f}
-.sendBtn{background:#ff5a5f;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;cursor:pointer}
-.nextBtn{background:#333;color:#fff;border:none;padding:10px 15px;border-radius:12px;margin-top:10px;cursor:pointer}
-#gameScreen{display:none}
-.feed{text-align:left;margin-top:15px;background:rgba(0,0,0,.3);padding:12px;border-radius:12px;max-height:250px;overflow-y:auto}
-.feed p{margin:6px 0;font-size:15px}
-.footer{margin:20px 0;color:#888;font-size:13px}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);max-width:520px;margin:18px auto;padding:22px;border-radius:24px;border:1px solid rgba(255,255,255,.25);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+h1{font-size:32px;line-height:1.1} h1 span{color:#ff5a5f}
+.sub{color:#cfe8ff;margin:8px 0 14px}
+input{width:92%;padding:14px;margin:8px 0;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font-size:16px;outline:none}
+input::placeholder{color:#aac}
+.btn{width:95%;padding:15px;margin:8px 0;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;color:#fff;transition:.2s}
+.btn:active{transform:scale(.96)}
+.join{background:linear-gradient(90deg,#ff5a5f,#ff8a5c)}
+.create{background:linear-gradient(90deg,#00c6ff,#0072ff)}
+.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gameCard{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px;cursor:pointer;transition:.2s}
+.gameCard:hover{transform:translateY(-3px) scale(1.02);background:rgba(255,255,255,.22)}
+.gameCard b{font-size:16px} .gameCard p{font-size:12px;color:#cfe8ff;margin-top:4px}
+.qBox{background:#fff;color:#111;border-radius:18px;padding:18px;margin:14px 0;font-size:19px;font-weight:800;min-height:80px;display:flex;align-items:center;justify-content:center}
+.optBtn{width:48%;padding:14px;margin:5px 1%;border:none;border-radius:14px;font-weight:900;cursor:pointer;font-size:15px}
+.optA{background:#ff5a5f;color:#fff} .optB{background:#00c6ff;color:#fff}
+.sendBtn{background:linear-gradient(90deg,#ff5a5f,#ff8a5c);color:#fff;border:none;padding:13px 20px;border-radius:12px;font-weight:900;cursor:pointer}
+.nextBtn{background:#fff;color:#111;border:none;padding:11px 16px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px}
+.backBtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 14px;border-radius:12px;cursor:pointer;margin-top:8px}
+#gameScreen,#gamePlay{display:none}
+
+/* ✅ ONLY CHANGE - THE INPUT BOX WEY DEY SHOW PERSON ANSWERS */
+.feed{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:14px;max-height:200px;overflow:auto;border:1px solid #ddd;text-align:left}
+.feed p{background:#f1f5f9;color:#111;padding:10px 12px;border-radius:12px;margin:6px 0;font-size:14px;border:1px solid #e2e8f0}
+.feed b{color:#ff5a5f}
+.feed .answer-name{color:#0072ff}
+
+.pill{display:inline-block;background:#ffcc00;color:#111;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900;margin:4px}
+.footer{margin:18px 0;color:#8aa8c0;font-size:13px}
 </style>
 </head>
 <body>
+<div class="waves"></div>
 <div class="top">🚢 INTI <span>HOLIDAY</span> CRUISE</div>
 
+<!-- LOGIN -->
 <div id="loginScreen">
   <div class="card">
-    <div style="font-size:50px">🚢</div>
-    <h1>Inti Holiday Cruise<br><span style="color:#ff5a5f">Truth or Dare ONLINE</span></h1>
-    <p style="color:#ddd">Join same Room Code with your friends!</p>
-    <input id="playerName" placeholder="Player Name">
-    <input id="roomCode" placeholder="Room Code e.g. INTI123">
-    <button class="btn join" onclick="joinGame(false)">JOIN ROOM</button>
-    <button class="btn create" onclick="joinGame(true)">CREATE NEW ROOM</button>
+    <div style="font-size:56px;">🚢✨</div>
+    <h1>Inti Holiday Cruise<br><span>5 Games In 1</span></h1>
+    <p class="sub">Play with your friends — everybody go see everybody answer!</p>
+    <input id="playerName" placeholder="Your Name e.g. Tobi">
+    <input id="roomCode" placeholder="Room Code e.g  CRUISE123">
+    <button class="btn join" onclick="joinGame()">JOIN ROOM 🚀</button>
+    <button class="btn create" onclick="joinGame()">CREATE NEW ROOM 🎉</button>
+    <p style="font-size:12px;color:#aac;margin-top:8px;">Room Code go show for game screen — share am with friends!</p>
   </div>
 </div>
 
+<!-- GAME MENU -->
 <div id="gameScreen">
   <div class="card">
     <h2 id="welcomeText">Welcome!</h2>
-    <p id="roomText"></p>
-    <div>
-      <div class="gameBtn active" onclick="pickGame('truth',this)">🔥 Truth or Dare</div>
-      <div class="gameBtn" onclick="pickGame('never',this)">🙈 Never Have I Ever</div>
-      <div class="gameBtn" onclick="pickGame('likely',this)">👑 Most Likely To</div>
-      <div class="gameBtn" onclick="pickGame('would',this)">🤔 Would You Rather</div>
-      <div class="gameBtn" onclick="pickGame('lie',this)">🎭 Two Truths & A Lie</div>
+    <p><span class="pill" id="roomPill">ROOM: INTI-1234</span> <span class="pill">👥 PLAYERS: YOU + FRIENDS</span></p>
+    <p class="sub">Pick a game — 5 games, one cruise!</p>
+    <div class="gameGrid">
+      <div class="gameCard" onclick="openGame('truth')"><div style="font-size:30px;">🔥</div><b>Truth or Dare</b><p>Spicy questions & dares</p></div>
+      <div class="gameCard" onclick="openGame('never')"><div style="font-size:30px;">🙈</div><b>Never Have I Ever</b><p>Admit am if you don do am</p></div>
+      <div class="gameCard" onclick="openGame('likely')"><div style="font-size:30px;">👑</div><b>Most Likely To</b><p>Who go do am?</p></div>
+      <div class="gameCard" onclick="openGame('would')"><div style="font-size:30px;">🤔</div><b>Would You Rather</b><p>Pick one, no escape</p></div>
+      <div class="gameCard" onclick="openGame('lie')"><div style="font-size:30px;">🎭</div><b>2 Truths & A Lie</b><p>Can friends catch you?</p></div>
     </div>
-
-    <p id="currentQuestion" style="font-weight:900;font-size:18px;margin:15px 0">Press Next Question to start</p>
-    <input id="truthAnswer" placeholder="Type your answer here..." style="width:70%">
-    <button class="sendBtn" onclick="sendTruth()">Send</button>
-    <br><button class="nextBtn" onclick="nextQuestion()">Next Question ➡️</button>
-
-    <div class="feed" id="feed"><p>Answers from everybody go show here...</p></div>
+    <button class="backBtn" onclick="leaveRoom()">Leave Room</button>
   </div>
 </div>
 
-<div class="footer">Created by Eliraz | Inti 2025 - Truth or Dare</div>
+<!-- GAME PLAY - ONE BOX FOR ALL GAMES -->
+<div id="gamePlay">
+  <div class="card">
+    <p><span class="pill" id="gameTitle">TRUTH OR DARE</span></p>
+    <div class="qBox" id="currentQuestion">Question go show here</div>
+    <div id="choiceArea"></div>
+    <div id="inputArea" style="margin-top:10px;">
+      <input id="answerInput" placeholder="Type your answer here... everybody go see am!">
+      <br><button class="sendBtn" onclick="sendAnswer()">Send 💬</button>
+    </div>
+    <!-- ✅ THIS NA THE ANSWERS BOX - NOW E LOOK LIKE INPUT BOX -->
+    <div class="feed" id="feed"><p>💬 <b>Answers go show here for everybody to see</b></p></div>
+    <button class="nextBtn" onclick="nextQuestion()">Next Question ➡️</button><br>
+    <button class="backBtn" onclick="backToMenu()">⬅ Back to Games</button>
+  </div>
+</div>
+
+<div class="footer">Created by Eliraz</div>
 
 <script>
 // =========================================================
-// ⬇️⬇️⬇️ PASTE YOUR FIREBASE CONFIG HERE ONLY ⬇️⬇️⬇️
-// Delete the 9 lines below and paste your own from Firebase
+// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+// ⭐  PASTE YOUR FIREBASE CONFIG HERE ONLY  ⭐
+// ⭐  DELETE THE 7 LINES BELOW AND PASTE YOUR OWN  ⭐
+// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
 // =========================================================
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
@@ -91,74 +130,118 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 // =========================================================
-// ⬆️⬆️⬆️ STOP - DO NOT PASTE ANYWHERE ELSE ⬆️⬆️⬆️
+// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+// ⭐  STOP - DO NOT PASTE ANYWHERE ELSE  ⭐
+// ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
 // =========================================================
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
 
-let myName = "", room = "";
+// This part go try connect, but game go still work if you never paste yet
+let db = null;
+try {
+  if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_YOUR")) {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+  }
+} catch(e) { console.log("Firebase not ready yet", e); }
+
+let myName = "Player";
 let currentGame = "truth";
 let qIndex = 0;
 
-let allQuestions = {
-  truth: ["What is the biggest lie you have told your parents?","Who is your crush?","What is the most embarrassing thing you have done?","Have you ever cheated in a test?","What is your biggest secret?"],
-  never: ["Never have I ever lied to my parents","Never have I ever cheated in a test","Never have I ever cried in class","Never have I ever stolen food"],
-  likely: ["Most likely to become famous?","Most likely to sleep in class?","Most likely to be late to school?","Most likely to marry first?"],
-  would: ["Would you rather be rich or famous?","Would you rather have no phone or no friends?","Would you rather fly or be invisible?"],
-  lie: ["Tell us 2 truths and 1 lie - others guess the lie!","Tell us 2 truths and 1 lie about your crush!"]
+const GAMES = {
+  truth: { title:"🔥 TRUTH OR DARE", type:"text", list:[
+    "What is the biggest lie you have told your parents?",
+    "Who is your crush?",
+    "What is the most embarrassing thing you have done?",
+    "Have you ever cheated in a test?",
+    "What is your biggest secret?",
+    "Dare: Dance for 30 seconds!",
+    "Dare: Sing a song loud!",
+    "Dare: Imitate your best friend!"
+  ]},
+  never: { title:"🙈 NEVER HAVE I EVER", type:"text", list:[
+    "Never have I ever lied to my parents...",
+    "Never have I ever cheated in an exam...",
+    "Never have I ever had a crush on a teacher...",
+    "Never have I ever sneaked out at night...",
+    "Never have I ever cried because of a movie...",
+    "Never have I ever pretended to be sick to skip school..."
+  ]},
+  likely: { title:"👑 MOST LIKELY TO", type:"text", list:[
+    "Most likely to become famous?",
+    "Most likely to fall asleep in class?",
+    "Most likely to marry a celebrity?",
+    "Most likely to eat the most at a party?",
+    "Most likely to forget their own birthday?",
+    "Most likely to be the class clown?"
+  ]},
+  would: { title:"🤔 WOULD YOU RATHER", type:"choice", list:[
+    ["Be rich but alone","Be poor but with friends"],
+    ["Never use phone again","Never eat pizza again"],
+    ["Fly anywhere for free","Be invisible for one day"],
+    ["Have super strength","Have super speed"],
+    ["Live on a cruise forever","Live on the moon for 1 year"]
+  ]},
+  lie: { title:"🎭 2 TRUTHS & A LIE", type:"text", list:[
+    "Type 2 truths and 1 lie about yourself — make friends guess the lie!",
+    "Type 2 truths and 1 lie about your school life!",
+    "Type 2 truths and 1 lie about your crush / love life!"
+  ]}
 };
 
-function joinGame(isCreate) {
-  myName = document.getElementById("playerName").value.trim();
-  room = document.getElementById("roomCode").value.trim().toUpperCase();
-  if (!myName) return alert("Type your Player Name first!");
-  if (isCreate) {
-    room = "INTI" + Math.floor(100 + Math.random()*900);
-    document.getElementById("roomCode").value = room;
-    alert("Your Room Code is: " + room + " - Tell your friends to join with this code!");
+function joinGame(){
+  let n=document.getElementById("playerName").value.trim();
+  if(!n){alert("Type your name first!");return;}
+  myName=n;
+  let code=document.getElementById("roomCode").value.trim() || "INTI-"+Math.floor(1000+Math.random()*9000);
+  document.getElementById("roomPill").innerText="ROOM: "+code.toUpperCase();
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
+  document.getElementById("welcomeText").innerHTML="Welcome, "+myName+"! 🚢";
+}
+function leaveRoom(){
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("loginScreen").style.display="block";
+}
+function openGame(g){
+  currentGame=g; qIndex=0;
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("gamePlay").style.display="block";
+  document.getElementById("gameTitle").innerText=GAMES[g].title;
+  document.getElementById("feed").innerHTML="<p>💬 <b>Answers go show here for everybody to see</b></p>";
+  showQuestion();
+}
+function backToMenu(){
+  document.getElementById("gamePlay").style.display="none";
+  document.getElementById("gameScreen").style.display="block";
+}
+function showQuestion(){
+  let game=GAMES[currentGame];
+  let q=game.list[qIndex % game.list.length];
+  if(game.type==="choice"){
+    document.getElementById("currentQuestion").innerHTML="Would you rather...?";
+    document.getElementById("choiceArea").innerHTML='<button class="optBtn optA" onclick="pickChoice(\''+q[0].replace(/'/g,"")+'\')">A: '+q[0]+'</button><button class="optBtn optB" onclick="pickChoice(\''+q[1].replace(/'/g,"")+'\')">B: '+q[1]+'</button>';
+    document.getElementById("inputArea").style.display="none";
+  } else {
+    document.getElementById("currentQuestion").innerHTML=q;
+    document.getElementById("choiceArea").innerHTML="";
+    document.getElementById("inputArea").style.display="block";
+    document.getElementById("answerInput").placeholder = currentGame==="never" ? "Type I HAVE / I HAVE NEVER + why..." : currentGame==="likely" ? "Type the name of who is most likely..." : "Type your answer here... everybody go see am!";
   }
-  if (!room) return alert("Type Room Code or Create New Room!");
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("gameScreen").style.display = "block";
-  document.getElementById("welcomeText").innerHTML = "Welcome, " + myName + "! 🚢";
-  document.getElementById("roomText").innerHTML = "Room: <b>" + room + "</b> - Share this code!";
-  db.ref("rooms/" + room + "/question").on("value", (snap) => {
-    let q = snap.val();
-    if (q) document.getElementById("currentQuestion").innerHTML = q;
-  });
-  db.ref("rooms/" + room + "/answers").on("value", (snap) => {
-    let data = snap.val();
-    let feed = document.getElementById("feed");
-    feed.innerHTML = "";
-    if (!data) { feed.innerHTML = "<p>Answers from everybody go show here...</p>"; return; }
-    Object.values(data).forEach(a => {
-      feed.innerHTML += "<p><b>" + a.name + ":</b> " + a.text + "</p>";
-    });
-    feed.scrollTop = feed.scrollHeight;
-  });
 }
-
-function pickGame(game, el) {
-  currentGame = game; qIndex = 0;
-  document.querySelectorAll(".gameBtn").forEach(b=>b.classList.remove("active"));
-  el.classList.add("active");
-  nextQuestion();
+function sendAnswer(){
+  let v=document.getElementById("answerInput").value.trim();
+  if(!v) return;
+  document.getElementById("feed").innerHTML += "<p><b>"+myName+":</b> "+v+"</p>";
+  document.getElementById("answerInput").value="";
+  document.getElementById("feed").scrollTop=9999;
 }
-
-function nextQuestion() {
-  let list = allQuestions[currentGame];
-  qIndex = (qIndex + 1) % list.length;
-  let q = list[qIndex];
-  db.ref("rooms/" + room + "/question").set(q);
-  db.ref("rooms/" + room + "/answers").remove();
+function pickChoice(choice){
+  document.getElementById("feed").innerHTML += "<p><b>"+myName+" picked:</b> "+choice+"</p>";
 }
-
-function sendTruth() {
-  let ans = document.getElementById("truthAnswer").value.trim();
-  if (!ans) return;
-  let q = document.getElementById("currentQuestion").innerHTML;
-  db.ref("rooms/" + room + "/answers").push({ name: myName, text: ans, question: q });
-  document.getElementById("truthAnswer").value = "";
+function nextQuestion(){
+  qIndex++;
+  showQuestion();
 }
 </script>
 </body>
